@@ -170,6 +170,9 @@ async fn main() {
             tokio::time::sleep(tokio::time::Duration::from_millis(20)).await;
         }
 
+        // Drop the handle so the actor's mailbox closes (unless it crashed early)
+        drop(handle);
+
         // Wait for actor to finish and check exit reason
         let exit = join.await.unwrap();
         
